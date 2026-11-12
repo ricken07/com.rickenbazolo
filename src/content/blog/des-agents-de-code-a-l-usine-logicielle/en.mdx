@@ -1,0 +1,161 @@
+---
+title: "From code agents to the software factory: what is left to industrialize?"
+slug: "des-agents-de-code-a-l-usine-logicielle"
+language: "en"
+publishedAt: "2026-11-12"
+tags: ["agentic-ai", "software-engineering", "software-architecture", "ai-governance", "llm"]
+readingTime: 7
+excerpt: "How can we turn these individual capabilities into an industrial software engineering capability, reusable from one project to the next, without losing control over decisions, quality and costs?"
+status: "published"
+---
+
+# From code agents to the software factory: what is left to industrialize?
+
+A developer assigns a task to an agent, closes their computer and, a few hours later, finds a pull request ready for review. There is nothing futuristic about this scenario anymore.
+
+Codex Cloud can run work in remote environments [\[1\]](#references). GitHub Copilot lets you assign an issue to an agent that prepares a pull request [\[2\]](#references). Experiments such as StrongDM's already push non-interactive development further, by putting specifications and behavioral scenarios at the center of validation [\[3\]](#references).
+
+It would therefore make little sense to present the ability to delegate work to an agent as an innovation in itself.
+
+The question that interests me lies elsewhere: **how can we turn these individual capabilities into an industrial software engineering capability, reusable from one project to the next, without losing control over decisions, quality and costs?**
+
+This is the question around which I continue my thinking and experiments on the agentic factory.
+
+## The problem is no longer only getting an agent to work
+
+Take a team that has to modernize several applications running on an old version of a framework.
+
+On a first application, an agent analyzes the dependencies, proposes changes, adapts the code and runs the tests. The experiment is encouraging. The team decides to repeat the approach on a second application.
+
+But this time, the existing tests are insufficient. Some dependencies are specific to the client, the system uses a different delivery tool and going to production requires an additional validation.
+
+The approach is no longer just a matter of writing a better prompt. You have to determine what can be reused, what must be adapted, what must be verified and who is entitled to make the corresponding decisions.
+
+If each application requires rebuilding the whole execution chain, the team may have automated some operations. It has not yet established a reusable industrial capability.
+
+This is the difference I want to explore.
+
+## Changing the unit of delegation
+
+In an interactive development environment, the engineer often steers the agent through successive instructions. In a delegation system, the unit we try to control is broader: the **engineering work**.
+
+This work has an objective, a scope, a context, acceptance criteria, decision rules, a budget and expected results.
+
+It must also have an observable lifecycle, independent of the agent's session.
+
+Imagine a request for a technical upgrade. The system proposes a plan, spells out the components involved and the verification strategy, then submits the plan to the engineer when the policy requires it. Once the decision is recorded, execution can continue in an environment separate from the developer's machine.
+
+But what happens if the plan uncovers an incompatible change? If a critical check fails? If the execution environment goes down? If the authorization is revoked after the work has already started?
+
+These events cannot be handled only as additional exchanges with a language model. They need an explicit representation and consequences on the lifecycle of the work.
+
+Mechanisms for persistence, resumption and durable execution already exist in workflow systems such as Temporal [\[4\]](#references). The point is not to reinvent them, but to determine how to apply them to work where some steps are carried out by agents and whose effects must remain under control.
+
+## Composability: an architectural hypothesis
+
+A software factory should not be designed exclusively to produce new features.
+
+Understanding an existing application, fixing a defect, transforming a legacy system and delivering an evolution are different kinds of engineering work. They nevertheless share some responsibilities.
+
+In my approach, I distinguish nine building blocks:
+
+1. Knowledge and contextualization of the existing estate.
+2. Requirements analysis and design.
+3. Agentic execution and environments.
+4. Governance and control of autonomy.
+5. Work orchestration.
+6. Verification of results.
+7. Integration with the information system.
+8. Delivery.
+9. Measurement of performance and costs.
+
+These are neither nine agents nor nine mandatory steps. This breakdown represents responsibilities from which several engineering paths can be built.
+
+Let us go back to our modernization example.
+
+Understanding the existing estate produces a map of components and their dependencies. A transformation approach uses this knowledge to select a migration scope. Verification relies on reference scenarios to check the behaviors to be preserved. Delivery arrangements depend on the context and requirements of each project.
+
+A bug fix may draw on some of these same capabilities, without triggering the full modernization path.
+
+Composability is therefore not about adding boxes to a diagram. It depends on explicit contracts: what results does a capability produce? What data and guarantees does it expect from another? What happens when these requirements are not met?
+
+Governance cuts across these assemblies. So does measurement. They do not follow one another like ordinary business steps; they frame and assess the work throughout its lifecycle.
+
+My hypothesis is that an architecture based on these contracts can limit the cost of rebuilding paths and make some capabilities truly reusable. This remains a hypothesis to be tested on sufficiently different kinds of work.
+
+## Who really decides what the agent can do?
+
+An agent's autonomy is not necessarily the autonomy the organization wishes to grant it.
+
+An agent able to modify an application may also be technically able to act on components that are outside the scope of the request. Having a capability does not mean it is authorized to use it.
+
+This distinction leads me to separate four responsibilities:
+
+- The agent analyzes, proposes and carries out work within the limits granted to it.
+- The harness frames execution and enforces the controls entrusted to it.
+- The factory organizes the lifecycle of the work, selects the necessary capabilities and manages decisions, states and dependencies.
+- The organization defines the policies and entrusts authorized people with the trade-offs that cannot be delegated.
+
+This separation does not mean that all these roles must be implemented by distinct products. Above all, it makes it possible to set a boundary of authority and to avoid two contradictory decisions for the same operation.
+
+The agent can propose a plan; it should not be able to grant itself the permissions needed to execute it. Approval must apply to a specific version of the plan and its scope. A change that goes beyond this authorization requires a new decision.
+
+Likewise, an agent can produce a test report. That is not enough to establish that the expected tests were actually run, or that they verify the right behavior. The verification strategy, the provenance of the evidence and the trust in how it was produced matter as much as the announced result.
+
+I am not trying to impose human intervention at every step. I am trying to make explicit the conditions under which this intervention becomes necessary and those under which a system can continue on its own.
+
+## What experimentation changes in the thinking
+
+My implementation work has led me to explore several of these questions separately: persistence of work, resumption after interruption, approval of a plan, integration of distinct harnesses and launching remote executions.
+
+One example is particularly instructive. In a prototype, a remote execution trial showed work continuing while the local machine was unavailable. But the trial used a deterministic program, not a full agentic path; the usable outage duration was also shorter than initially planned. It demonstrates a mechanism within a limited scope, not the reliability of an autonomous factory.
+
+Likewise, trials of local storage and resumption, as well as work on the contracts between the factory and the harness, make it possible to qualify some properties in isolation. They demonstrate neither the operational portability of all harnesses nor the end-to-end isolation or security of remote executions.
+
+This distinction matters. There is a difference between an architecture that is coherent on paper, a property verified in a prototype and a capability qualified for enterprise use.
+
+The work remains open: assembling these properties and verifying them on real paths, including refusals, interruptions and situations in which the result cannot be accepted.
+
+## Industrialize, for what value?
+
+A factory producing twice as many pull requests is not necessarily twice as effective.
+
+If review volume increases, if post-delivery fixes multiply or if waiting times shift to the teams responsible for security and production releases, part of the apparent gain is simply moved elsewhere.
+
+I therefore distinguish outputs (code, tests, documentation, reports) from outcomes: time actually saved, remaining human effort, observed quality and value delivered.
+
+The DORA work already provides performance indicators for the delivery process [\[5\]](#references). For delegated work, I would like to complement them with measures such as:
+
+- The full cost of an accepted piece of work, including compute, models, infrastructure, human interventions and rework.
+- The time elapsed from the request to the acceptance of the result.
+- The proportion of accepted work across all requests undertaken, without hiding failures and abandonments.
+- The time spent on decisions, review and correction.
+- The regressions observed and the level of confidence in the verifications, as well as business effects when these can be measured.
+
+These measures must be compared across work of similar difficulty and risk, with an initial baseline and repetitions. Otherwise, we risk confusing better tooling with the ease of the tasks selected.
+
+We will also need to measure the cost of composability itself: is adapting an existing path actually cheaper than creating a new workflow?
+
+## A question still open
+
+We already have agents able to write, modify and test software. Orchestration, remote execution and validation capabilities are progressing too.
+
+I do not see the agentic factory as a break that would wipe out what exists. I see it as an engineering and integration problem: how can we assemble these achievements so that delegated work is delegable, governable, reproducible in its execution conditions and measurable in its results?
+
+The engineer's place does not disappear in this approach. It remains central in defining the need, making architectural choices, controlling risk, establishing verification criteria and arbitrating. The engineer also keeps the ability to work directly on the software.
+
+At this stage, my goal is not to demonstrate that the factory can do everything without human intervention.
+
+It is to determine **what work we can really delegate, under what guarantees, and with what measurable benefits for the organization.**
+
+This is the question that the next rounds of work and experiments will have to answer.
+
+---
+
+### References
+
+1. OpenAI, [Using Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud).
+2. GitHub, [Kick off a task with Copilot agents on GitHub](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task).
+3. StrongDM, [Software Factories and the Agentic Moment](https://factory.strongdm.ai/).
+4. Temporal, [What is Durable Execution?](https://docs.temporal.io/durable-execution).
+5. DORA, [Software delivery performance metrics](https://dora.dev/guides/dora-metrics/).

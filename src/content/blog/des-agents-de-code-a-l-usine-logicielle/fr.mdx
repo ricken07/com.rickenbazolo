@@ -1,0 +1,161 @@
+---
+title: "Des agents de code à l'usine logicielle : que reste-t-il à industrialiser ?"
+slug: "des-agents-de-code-a-l-usine-logicielle"
+language: "fr"
+publishedAt: "2026-11-12"
+tags: ["agentic-ai", "software-engineering", "software-architecture", "ai-governance", "llm"]
+readingTime: 7
+excerpt: "Comment transformer ces capacités individuelles en une capacité industrielle d'ingénierie logicielle, réutilisable d'un projet à l'autre, sans perdre la maîtrise des décisions, de la qualité et des coûts ?"
+status: "published"
+---
+
+# Des agents de code à l'usine logicielle : que reste-t-il à industrialiser ?
+
+Un développeur assigne une tâche à un agent, ferme son ordinateur et retrouve quelques heures plus tard une pull request prête à être relue. Ce scénario n'a plus rien de futuriste.
+
+Codex Cloud permet d'exécuter des travaux dans des environnements distants [\[1\]](#références). GitHub Copilot permet d'assigner une issue à un agent qui prépare une pull request [\[2\]](#références). Des expérimentations comme celle de StrongDM poussent déjà plus loin le développement non interactif, en plaçant les spécifications et les scénarios comportementaux au centre de la validation [\[3\]](#références).
+
+Il serait donc peu pertinent de présenter la capacité à déléguer du travail à un agent comme une innovation en soi.
+
+La question qui m'intéresse est ailleurs : **comment transformer ces capacités individuelles en une capacité industrielle d'ingénierie logicielle, réutilisable d'un projet à l'autre, sans perdre la maîtrise des décisions, de la qualité et des coûts ?**
+
+C'est autour de cette question que je poursuis mes réflexions et mes expérimentations sur l'usine agentique.
+
+## Le problème n'est plus seulement de faire travailler un agent
+
+Prenons une équipe qui doit moderniser plusieurs applications utilisant une ancienne version d'un framework.
+
+Sur une première application, un agent analyse les dépendances, propose des changements, adapte le code et exécute les tests. L'expérience est encourageante. L'équipe décide de reproduire la démarche sur une deuxième application.
+
+Mais cette fois, les tests existants sont insuffisants. Certaines dépendances sont spécifiques au client, le système utilise un autre outil de livraison et le passage en production exige une validation supplémentaire.
+
+La démarche ne consiste plus simplement à fournir un meilleur prompt. Il faut déterminer ce qui peut être réutilisé, ce qui doit être adapté, ce qui doit être vérifié et qui est habilité à prendre les décisions correspondantes.
+
+Si chaque application nécessite de reconstruire intégralement la chaîne d'exécution, l'équipe a peut-être automatisé certaines opérations. Elle n'a pas encore établi une capacité industrielle réutilisable.
+
+C'est cette différence que je souhaite explorer.
+
+## Changer l'unité de délégation
+
+Dans un environnement de développement interactif, l'ingénieur pilote souvent l'agent à travers ses instructions successives. Dans un système de délégation, l'unité que l'on cherche à maîtriser est plus large : le **travail d'ingénierie**.
+
+Ce travail possède un objectif, un périmètre, un contexte, des critères d'acceptation, des règles de décision, un budget et des résultats attendus.
+
+Il doit aussi avoir un cycle de vie observable, indépendamment de la session de l'agent.
+
+Imaginons une demande de mise à jour technique. Le système propose un plan, explicite les composants concernés ainsi que la stratégie de vérification, puis soumet le plan à l'ingénieur lorsque la politique l'exige. Une fois la décision enregistrée, l'exécution peut se poursuivre dans un environnement distinct du poste du développeur.
+
+Mais que se passe-t-il si le plan découvre une modification incompatible ? Si une vérification critique échoue ? Si l'environnement d'exécution tombe en panne ? Si l'autorisation est révoquée alors que le travail a déjà commencé ?
+
+Ces événements ne peuvent pas être traités uniquement comme des échanges supplémentaires avec un modèle de langage. Ils doivent avoir une représentation explicite et des conséquences sur le cycle de vie du travail.
+
+Les mécanismes de persistance, de reprise et d'exécution durable existent déjà dans des systèmes de workflow comme Temporal [\[4\]](#références). Il ne s'agit pas de les réinventer, mais de déterminer comment les appliquer à un travail dont certaines étapes sont réalisées par des agents et dont les effets doivent rester maîtrisés.
+
+## La composabilité : une hypothèse d'architecture
+
+Une usine logicielle ne devrait pas être conçue exclusivement pour la production de nouvelles fonctionnalités.
+
+Comprendre une application existante, corriger une anomalie, transformer un système legacy et livrer une évolution sont des travaux d'ingénierie différents. Ils partagent néanmoins certaines responsabilités.
+
+Dans mon approche, je distingue neuf briques :
+
+1. Connaissance et contextualisation du patrimoine.
+2. Analyse des besoins et conception.
+3. Exécution agentique et environnements.
+4. Gouvernance et maîtrise de l'autonomie.
+5. Orchestration du travail.
+6. Vérification des résultats.
+7. Intégration au système d'information.
+8. Livraison.
+9. Mesure de la performance et des coûts.
+
+Il ne s'agit ni de neuf agents ni de neuf étapes obligatoires. Ce découpage représente des responsabilités à partir desquelles on peut construire plusieurs parcours d'ingénierie.
+
+Revenons à notre exemple de modernisation.
+
+La compréhension du patrimoine produit une cartographie des composants et de leurs dépendances. Une démarche de transformation utilise ces connaissances pour sélectionner un périmètre de migration. La vérification exploite des scénarios de référence pour contrôler les comportements à préserver. Les modalités de livraison dépendent du contexte et des exigences propres à chaque projet.
+
+Un correctif peut mobiliser certaines de ces mêmes capacités, mais sans déclencher le parcours complet de modernisation.
+
+La composabilité n'est donc pas l'ajout de boîtes dans un diagramme. Elle dépend de contrats explicites : quels résultats une capacité produit-elle ? Quelles données et garanties attend-elle d'une autre ? Que se passe-t-il lorsque ces exigences ne sont pas satisfaites ?
+
+La gouvernance traverse ces assemblages. La mesure aussi. Elles ne s'enchaînent pas comme de simples étapes métier ; elles encadrent et évaluent le travail tout au long de son cycle de vie.
+
+Mon hypothèse est qu'une architecture fondée sur ces contrats peut limiter le coût de reconstruction des parcours et rendre certaines capacités réellement réutilisables. Cela reste une hypothèse à vérifier sur des travaux suffisamment différents.
+
+## Qui décide réellement de ce que l'agent peut faire ?
+
+L'autonomie d'un agent n'est pas nécessairement celle que l'organisation souhaite lui accorder.
+
+Un agent capable de modifier une application peut également être techniquement capable d'intervenir sur des composants qui ne figurent pas dans le périmètre de la demande. Ce n'est pas parce qu'il possède une capacité qu'il est autorisé à l'utiliser.
+
+Cette distinction m'amène à séparer quatre responsabilités :
+
+- L'agent analyse, propose et réalise du travail dans les limites qui lui sont accordées.
+- Le harnais encadre l'exécution et fait appliquer les contrôles qui lui sont confiés.
+- L'usine organise le cycle de vie du travail, sélectionne les capacités nécessaires et gère les décisions, les états et les dépendances.
+- L'organisation définit les politiques et confie aux personnes habilitées les arbitrages qui ne peuvent pas être délégués.
+
+Cette séparation ne signifie pas que tous ces rôles doivent être implémentés par des produits distincts. Elle permet surtout de poser une frontière d'autorité et d'éviter deux décisions contradictoires pour une même opération.
+
+L'agent peut proposer un plan ; il ne devrait pas pouvoir s'accorder lui-même les permissions nécessaires pour l'exécuter. L'approbation doit porter sur une version déterminée du plan et de son périmètre. Une modification qui excède cette autorisation nécessite une nouvelle décision.
+
+De même, un agent peut produire un rapport de tests. Cela ne suffit pas à établir que les tests attendus ont effectivement été exécutés, ni qu'ils vérifient le bon comportement. La stratégie de vérification, la provenance des preuves et la confiance dans leur production ont autant d'importance que le résultat annoncé.
+
+Je ne cherche pas à imposer une intervention humaine à chaque étape. Je cherche à rendre explicites les conditions sous lesquelles cette intervention devient nécessaire et celles sous lesquelles un système peut poursuivre seul.
+
+## Ce que l'expérimentation change dans la réflexion
+
+Mes travaux d'implémentation m'ont conduit à explorer plusieurs de ces questions séparément : la persistance du travail, la reprise après interruption, l'approbation d'un plan, l'intégration de harnais distincts et le lancement d'exécutions distantes.
+
+Un exemple est particulièrement instructif. Dans un prototype, un essai d'exécution distante a permis d'observer la poursuite d'un travail alors que le poste local était indisponible. Mais l'essai utilisait un programme déterministe, pas un parcours agentique complet ; la durée de coupure exploitable était également inférieure à celle initialement prévue. Il démontre un mécanisme dans un périmètre limité, pas la fiabilité d'une usine autonome.
+
+De même, des essais de stockage et de reprise locale, ainsi que des travaux sur les contrats entre l'usine et le harnais, permettent de qualifier certaines propriétés isolément. Ils ne démontrent ni la portabilité opérationnelle de tous les harnais ni l'isolation ou la sécurité de bout en bout des exécutions distantes.
+
+Cette distinction est importante. Il existe une différence entre une architecture cohérente sur le papier, une propriété vérifiée dans un prototype et une capacité qualifiée pour une utilisation en entreprise.
+
+Le travail reste ouvert : assembler ces propriétés et les vérifier sur des parcours réels, y compris les refus, les interruptions et les situations dans lesquelles le résultat ne peut pas être accepté.
+
+## Industrialiser, pour quelle valeur ?
+
+Une usine produisant deux fois plus de pull requests n'est pas nécessairement deux fois plus performante.
+
+Si le volume de revue augmente, si les corrections après livraison se multiplient ou si les temps d'attente se déplacent vers les équipes responsables de la sécurité et de la mise en production, une partie du gain apparent est simplement transférée ailleurs.
+
+Je distingue donc les outputs (code, tests, documentation, rapports) des outcomes : délai réellement économisé, effort humain résiduel, qualité observée et valeur apportée.
+
+Les travaux DORA fournissent déjà des indicateurs de performance du processus de livraison [\[5\]](#références). Je souhaiterais les compléter, pour le travail délégué, par des mesures telles que :
+
+- Le coût complet d'un travail accepté, incluant calcul, modèles, infrastructure, interventions humaines et reprises.
+- Le temps écoulé de la demande à l'acceptation du résultat.
+- La proportion de travaux acceptés sur l'ensemble des demandes engagées, sans masquer les échecs et les abandons.
+- Le temps consacré aux décisions, à la revue et à la correction.
+- Les régressions observées et le niveau de confiance dans les vérifications, ainsi que les effets métier lorsque ceux-ci sont mesurables.
+
+Ces mesures doivent être comparées entre des travaux de difficulté et de risque similaires, avec un référentiel initial et des répétitions. Sinon, nous risquons de confondre l'amélioration de l'outillage avec la facilité des tâches sélectionnées.
+
+Il faudra également mesurer le coût de la composabilité elle-même : adapter un parcours existant est-il effectivement moins coûteux que créer un nouveau workflow ?
+
+## Une question encore ouverte
+
+Nous disposons déjà d'agents capables d'écrire, de modifier et de tester du logiciel. Les capacités d'orchestration, d'exécution distante et de validation progressent elles aussi.
+
+Je ne considère pas l'usine agentique comme une rupture qui effacerait ce qui existe. Je la considère comme un problème d'ingénierie et d'intégration : comment assembler ces acquis pour rendre le travail délégable, gouvernable, reproductible dans ses conditions d'exécution et mesurable dans ses résultats ?
+
+La place de l'ingénieur ne disparaît pas dans cette approche. Elle demeure centrale dans la définition du besoin, les choix d'architecture, la maîtrise du risque, l'établissement des critères de vérification et les arbitrages. Il conserve également la possibilité d'intervenir directement sur le logiciel.
+
+À ce stade, mon objectif n'est pas de démontrer que l'usine peut tout faire sans intervention humaine.
+
+Il est de déterminer **quel travail nous pouvons réellement déléguer, sous quelles garanties, et avec quels bénéfices mesurables pour l'organisation.**
+
+C'est à cette question que les prochains travaux et les expérimentations devront répondre.
+
+---
+
+### Références
+
+1. OpenAI, [Using Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud).
+2. GitHub, [Kick off a task with Copilot agents on GitHub](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task).
+3. StrongDM, [Software Factories and the Agentic Moment](https://factory.strongdm.ai/).
+4. Temporal, [What is Durable Execution?](https://docs.temporal.io/durable-execution).
+5. DORA, [Software delivery performance metrics](https://dora.dev/guides/dora-metrics/).
