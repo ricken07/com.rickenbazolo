@@ -129,7 +129,7 @@ export default async function BlogPostPage({
       url: "https://rickenbazolo.dev",
       jobTitle: "Senior Java & AI Technologist",
       sameAs: [
-        "https://github.com/rickenbazolo",
+        "https://github.com/ricken07",
         "https://linkedin.com/in/rickenbazolo",
         "https://x.com/rickenbazolo",
       ],

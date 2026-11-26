@@ -13,7 +13,7 @@ import youtubeVideos from "@/content/videos/youtube-videos.json";
 import { PostCard } from "@/components/blog/PostCard";
 
 const heroSocials = [
-  { name: "GitHub", href: "https://github.com/rickenbazolo", icon: GitHubIcon },
+  { name: "GitHub", href: "https://github.com/ricken07", icon: GitHubIcon },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/rickenbazolo", icon: LinkedinIcon },
   { name: "X", href: "https://x.com/rickenbazolo", icon: XIcon },
   { name: "Bluesky", href: "https://bsky.app/profile/ricken07.bsky.social", icon: BlueskyIcon },

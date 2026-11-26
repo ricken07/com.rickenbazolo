@@ -7,7 +7,7 @@
       "en": "Java engine for stylized 3D experiences."
     },
     "tags": ["Java", "3D"],
-    "repoUrl": "https://github.com/rickenbazolo/toon4j",
+    "repoUrl": "https://github.com/ricken07/toon4j",
     "latestVersion": "0.3.0"
   },
   {
@@ -18,6 +18,6 @@
       "en": "Microservice toolkit tuned for the African ecosystem."
     },
     "tags": ["Microservices", "Cloud"],
-    "repoUrl": "https://github.com/rickenbazolo/momo4j"
+    "repoUrl": "https://github.com/ricken07/momo4j"
   }
 ]
