@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteTitle = "Ricken Bazolo — Software & AI Engineer";
+const siteTitle = "Ricken Bazolo | Software & AI Architect, AI Engineer";
 const siteDescription =
-  "Personal website, bilingual blog, and project hub for Ricken Bazolo. Java, AI, open source, and product delivery insights.";
+  "Software and AI architect, AI engineer and senior Java technologist specializing in AI architectures, RAG, agents and software modernization.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rickenbazolo.com"),
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Ricken Bazolo",
   },
   description: siteDescription,
-  keywords: ["Ricken Bazolo", "Java", "AI", "Spring", "Next.js", "TypeScript", "Open Source", "Gad Digital", "Conférences"],
+  keywords: ["Ricken Bazolo", "Software Architect", "AI Architect", "AI Engineer", "RAG", "Agentic Engineering", "Java", "AI", "Spring", "Next.js", "TypeScript", "Open Source", "Gad Digital", "Conférences"],
   alternates: {
     canonical: "/",
     languages: {

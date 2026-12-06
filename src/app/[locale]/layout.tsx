@@ -11,12 +11,16 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { GoogleAnalyticsWithConsent } from "@/components/analytics/GoogleAnalyticsWithConsent";
 
 const siteName = "Ricken Bazolo";
+const ogDescriptions: Record<string, string> = {
+    fr: "De la conception architecturale à l'implémentation : ingénierie logicielle, intelligence artificielle, systèmes agentiques et industrialisation.",
+    en: "From architecture to implementation: software engineering, artificial intelligence, agentic systems and engineering industrialization.",
+};
 const baseUrl = "https://rickenbazolo.dev";
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const consentCookieName = "ricken-analytics-consent";
 const localeDescriptions: Record<string, string> = {
-    fr: "Blog personnel bilingue (FR/EN) de Ricken Bazolo : Java, IA, open source et produits Gad Digital.",
-    en: "Ricken Bazolo's bilingual (FR/EN) blog: Java, AI, open source, and Gad Digital products.",
+    fr: "Architecte logiciel et IA, AI Engineer et technologue Java senior. Expertise en architectures IA, RAG, agents, modernisation et ingénierie logicielle.",
+    en: "Software and AI architect, AI engineer and senior Java technologist specializing in AI architectures, RAG, agents and software modernization.",
 };
 
 export async function generateMetadata({
@@ -32,14 +36,19 @@ export async function generateMetadata({
 
     const description = localeDescriptions[locale] ?? localeDescriptions.en;
     const ogLocale = locale === "fr" ? "fr_FR" : "en_US";
+    const ogDescription = ogDescriptions[locale] ?? ogDescriptions.en;
     const title =
         locale === "fr"
-            ? "Ricken Bazolo — Ingénierie logicielle & IA"
-            : "Ricken Bazolo — Software & AI Engineer";
+            ? "Ricken Bazolo | Architecte logiciel & IA, AI Engineer"
+            : "Ricken Bazolo | Software & AI Architect, AI Engineer";
+    const ogTitle =
+        locale === "fr"
+            ? "Ricken Bazolo — Architecte logiciel & IA, AI Engineer"
+            : "Ricken Bazolo — Software & AI Architect, AI Engineer";
 
     return {
         title: {
-            default: title,
+            absolute: title,
             template: "%s | Ricken Bazolo",
         },
         description,
@@ -51,8 +60,8 @@ export async function generateMetadata({
             },
         },
         openGraph: {
-            title,
-            description,
+            title: ogTitle,
+            description: ogDescription,
             url: `${baseUrl}/${locale}`,
             siteName,
             locale: ogLocale,
@@ -61,8 +70,8 @@ export async function generateMetadata({
         },
         twitter: {
             card: "summary_large_image",
-            title,
-            description,
+            title: ogTitle,
+            description: ogDescription,
             creator: "@rickenbazolo",
         },
     };

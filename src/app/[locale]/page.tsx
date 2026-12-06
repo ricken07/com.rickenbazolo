@@ -55,19 +55,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <h1 className="font-heading text-5xl font-bold leading-tight text-foreground md:text-7xl">
                 {locale === "fr" ? (
                   <>
-                    Technologue Java senior & <span className="text-accent">architecte logiciel</span>
+                    Architecte logiciel & IA · <span className="text-accent">AI Engineer</span>
                   </>
                 ) : (
                   <>
-                    Senior Java Technologist & <span className="text-accent">Software Architect</span>
+                    Software & AI Architect · <span className="text-accent">AI Engineer</span>
                   </>
                 )}
               </h1>
 
               <p className="mx-auto max-w-3xl text-lg leading-relaxed text-muted md:text-xl">
                 {locale === "fr"
-                  ? "Consultant IT, auteur et entrepreneur tech, j’accompagne les organisations dans la conception, la modernisation et l’évolution de leurs systèmes logiciels, ainsi que dans l’intégration de l’IA générative au service du business et du delivery. Je partage également mon expérience à travers mes articles, mes formations, mes conférences et mon engagement dans les communautés techniques."
-                  : "As an IT consultant, author and tech entrepreneur, I support organizations in designing, modernizing and evolving their software systems, as well as integrating generative AI into business activities and software delivery. I also share my experience through articles, training, conferences and active involvement in technical communities."}
+                  ? "Consultant IT, technologue Java senior et entrepreneur Tech, j’accompagne les organisations de la conception architecturale à l’implémentation et à l’industrialisation de leurs systèmes logiciels et IA. Je partage aussi mon expérience à travers mes articles, mes formations, mes conférences et les communautés techniques."
+                  : "IT consultant, senior Java technologist and tech entrepreneur, I help organizations from architectural design to the implementation and industrialization of their software and AI systems. I also share my experience through articles, training, conferences and technical communities."}
               </p>
             </div>
 
@@ -124,8 +124,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </h2>
             <p className="text-lg text-muted-foreground">
               {locale === "fr"
-                ? "Mon expertise se situe à l’intersection de l’ingénierie logicielle, de l’architecture des systèmes, du développement fullstack, de l’intelligence artificielle appliquée et de la transmission technique."
-                : "My expertise lies at the intersection of software engineering, systems architecture, fullstack development, applied artificial intelligence, and technical sharing."}
+                ? "Mon expertise couvre l’architecture logicielle et IA, mais aussi leur implémentation : de la conception à l’ingénierie, de l’expérimentation à l’industrialisation, y compris des agents de code."
+                : "My expertise spans software and AI architecture as well as their implementation: from design to engineering, from experimentation to industrialization, including coding agents."}
             </p>
           </div>
 
@@ -134,29 +134,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {
                 title: locale === "fr" ? "Architecture logicielle" : "Software Architecture",
                 description: locale === "fr"
-                  ? "Conception d’applications robustes, architectures modulaires, APIs, backend Java, Spring, Quarkus, architecture hexagonale, microservices et systèmes d’entreprise."
-                  : "Design of robust applications, modular architectures, APIs, Java backend, Spring, Quarkus, hexagonal architecture, microservices and enterprise systems.",
+                  ? "Architecture des systèmes logiciels, modernisation, intégration et maîtrise de la complexité technique."
+                  : "Software systems architecture, modernization, integration and control of technical complexity.",
                 icon: ""
               },
               {
-                title: locale === "fr" ? "IA appliquée" : "Applied AI",
+                title: locale === "fr" ? "Architecture IA" : "AI Architecture",
                 description: locale === "fr"
-                  ? "Intégration des LLM, du RAG, des agents IA, de Spring AI et des systèmes conversationnels dans des applications métier concrètes."
-                  : "Integration of LLMs, RAG, AI agents, Spring AI and conversational systems into concrete business applications.",
+                  ? "Conception d’architectures IA, systèmes RAG, architectures agentiques, sécurité et intégration dans les systèmes d’information."
+                  : "AI architecture design, RAG systems, agentic architectures, security and integration into information systems.",
                 icon: ""
               },
               {
-                title: locale === "fr" ? "Développement fullstack" : "Fullstack Development",
+                title: "AI Engineering",
                 description: locale === "fr"
-                  ? "Développement d’applications web, mobiles et backend avec une approche orientée qualité, maintenabilité, performance et valeur métier."
-                  : "Web, mobile and backend application development with an approach oriented towards quality, maintainability, performance and business value.",
+                  ? "Implémentation, développement, expérimentation, intégration des modèles, outillage, évaluation et déploiement des solutions IA."
+                  : "Implementation, development, experimentation, model integration, tooling, evaluation and deployment of AI solutions.",
                 icon: ""
               },
               {
-                title: locale === "fr" ? "Transmission technique" : "Technical Sharing",
+                title: locale === "fr" ? "Ingénierie logicielle agentique" : "Agentic Software Engineering",
                 description: locale === "fr"
-                  ? "Articles, conférences, formations et contenus pédagogiques autour de l’ingénierie logicielle et de l’IA appliquée."
-                  : "Articles, conferences, training and educational content around software engineering and applied AI.",
+                  ? "Industrialisation des agents de code, harnais d’ingénierie, gouvernance et transformation des pratiques de développement logiciel."
+                  : "Industrialization of coding agents, engineering harnesses, governance and transformation of software development practices.",
                 icon: ""
               }
             ].map((expertise) => (
@@ -181,8 +181,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </h2>
               <p className="text-lg text-muted-foreground">
                 {locale === "fr"
-                  ? "Mon parcours s’est construit entre missions en entreprise, contributions open source, formation technique et projets entrepreneuriaux. J’interviens à la fois comme consultant IT, architecte logiciel, développeur fullstack, formateur, speaker et fondateur de Gad Digital."
-                  : "My path has been built between corporate missions, open source contributions, technical training and entrepreneurial projects. I intervene as an IT consultant, software architect, fullstack developer, trainer, speaker and founder of Gad Digital."}
+                  ? "Mon parcours associe missions en entreprise, contributions open source, formation technique et entrepreneuriat. J’interviens comme architecte logiciel et IA, AI Engineer, consultant IT, formateur, conférencier et fondateur de Gad Digital."
+                  : "My path combines corporate missions, open source contributions, technical training and entrepreneurship. I work as a software and AI architect, AI engineer, IT consultant, trainer, speaker and founder of Gad Digital."}
               </p>
               <Link
                 href={`/${locale}/about`}
@@ -200,20 +200,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {
                   title: locale === "fr" ? "Missions en entreprise" : "Corporate Missions",
                   text: locale === "fr"
-                    ? "Accompagnement d’entreprises dans des secteurs variés : services financiers, fintech, jeux, éducation, services publics, industrie et santé."
-                    : "Supporting companies in various sectors: financial services, fintech, games, education, public services, industry and health."
+                    ? "De la conception à l’implémentation et à l’industrialisation, dans la banque, la fintech, les jeux, l’hôtellerie, la construction et les services publics."
+                    : "From design to implementation and industrialization, across banking, fintech, gaming, hospitality, construction and public services."
                 },
                 {
                   title: locale === "fr" ? "Contributions open source" : "Open Source Contributions",
                   text: locale === "fr"
-                    ? "Participation active à des projets Java et IA (Spring AI) et publication de bibliothèques comme Toon4j."
-                    : "Active participation in Java and AI projects (Spring AI) and publication of libraries like Toon4j."
+                    ? "Créateur d’AI Engineering Factory (AIEF), contributeur à Spring AI et auteur de la bibliothèque Toon4j."
+                    : "Creator of AI Engineering Factory (AIEF), Spring AI contributor and author of the Toon4j library."
                 },
                 {
-                  title: locale === "fr" ? "Formation & jeunesse" : "Training & Youth",
+                  title: locale === "fr" ? "Formation & transmission" : "Training & Knowledge Sharing",
                   text: locale === "fr"
-                    ? "Mentoring de développeurs et initiation des jeunes à la robotique, domotique et aux systèmes embarqués."
-                    : "Mentoring developers and introducing young people to robotics, home automation and embedded systems."
+                    ? "Formation de développeurs et de formateurs, mentoring, conférences, Congo JUG, robotique et IoT."
+                    : "Developer and trainer training, mentoring, conference speaking, Congo JUG, robotics and IoT."
                 }
               ].map((item) => (
                 <div key={item.title} className="rounded-xl border border-border/40 bg-background/50 p-6 backdrop-blur-sm">
@@ -230,7 +230,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="grid gap-8 md:grid-cols-2">
             <div className="flex flex-col justify-center p-8 md:p-16">
               <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
-                Auteur
+                {locale === "fr" ? "Auteur" : "Author"}
               </div>
               <h2 className="mb-6 font-heading text-3xl font-bold md:text-4xl">
                 Ultimate Java Design Patterns

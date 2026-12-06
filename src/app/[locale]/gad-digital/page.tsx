@@ -19,6 +19,10 @@ export default async function GadDigitalPage({ params }: { params: Promise<{ loc
                className="object-contain"
              />
           </div>
+          <h1 className="font-heading text-4xl font-bold leading-tight sm:text-6xl">Gad Digital</h1>
+          <p className="mb-8 mt-3 text-sm font-medium text-accent">
+            {locale === "fr" ? "Depuis 2022 · Fondateur & architecte logiciel" : "Since 2022 · Founder & Software Architect"}
+          </p>
           <p className="text-xl leading-relaxed text-muted-foreground">
             {locale === "fr"
               ? "Gad Digital est l’entreprise technologique que j’ai fondée pour accompagner les organisations dans la conception, le développement et l’intégration de solutions numériques modernes."
@@ -26,8 +30,8 @@ export default async function GadDigitalPage({ params }: { params: Promise<{ loc
           </p>
           <p className="mx-auto max-w-3xl text-lg text-muted-foreground/80">
              {locale === "fr"
-               ? "Elle porte mes activités entrepreneuriales autour du développement de solutions digitales, de l’intelligence artificielle appliquée, de l’architecture logicielle, de la formation technique et de l’accompagnement de projets numériques."
-               : "It carries my entrepreneurial activities around digital solution development, applied artificial intelligence, software architecture, technical training and support for digital projects."}
+               ? "En parallèle de mon activité de consultant, elle couvre l’ingénierie logicielle, l’architecture, l’intelligence artificielle appliquée, la transformation digitale et le développement de produits numériques."
+               : "Alongside my consulting activities, it covers software engineering, architecture, applied artificial intelligence, digital transformation and digital product development."}
           </p>
         </section>
 
@@ -40,8 +44,8 @@ export default async function GadDigitalPage({ params }: { params: Promise<{ loc
                 </h2>
                 <p className="text-lg leading-relaxed text-muted-foreground">
                   {locale === "fr"
-                    ? "Gad Digital intervient à la croisée de l’ingénierie logicielle, de l’intelligence artificielle appliquée et du développement de produits numériques. L’entreprise accompagne les organisations dans la création de solutions utiles, robustes et adaptées à leurs enjeux métier."
-                    : "Gad Digital operates at the crossroads of software engineering, applied artificial intelligence and digital product development. The company supports organizations in creating useful, robust solutions adapted to their business challenges."}
+                    ? "Gad Digital intervient à la croisée de l’ingénierie logicielle, de l’intelligence artificielle appliquée et du développement de produits numériques. L’entreprise accompagne les organisations dans la création de solutions utiles, robustes et adaptées à leurs enjeux métier. Elle répond à des enjeux concrets dans l’éducation, le paiement numérique, la restauration et l’intelligence opérationnelle, notamment sur les marchés africains et européens, et constitue un espace d’expérimentation de nouvelles approches d’ingénierie logicielle et d’IA."
+                    : "Gad Digital operates at the crossroads of software engineering, applied artificial intelligence and digital product development. The company supports organizations in creating useful, robust solutions adapted to their business challenges. It addresses practical challenges in education, digital payments, the restaurant industry and operational intelligence, particularly across African and European markets, and serves as an environment for experimenting with new approaches to software engineering and AI."}
                 </p>
              </div>
              <div className="relative h-72 overflow-hidden rounded-2xl border border-border/60 bg-background/50 md:h-full">
@@ -58,7 +62,7 @@ export default async function GadDigitalPage({ params }: { params: Promise<{ loc
         {/* 6.3. DOMAINES D'INTERVENTION */}
         <section className="space-y-12">
           <h2 className="text-center font-heading text-3xl font-bold">
-            {locale === "fr" ? "Domaines d’intervention" : "Areas of Expertise"}
+            {locale === "fr" ? "Domaines d’intervention" : "Areas of Focus"}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
@@ -72,7 +76,7 @@ export default async function GadDigitalPage({ params }: { params: Promise<{ loc
               },
               {
                 title: locale === "fr" ? "IA appliquée" : "Applied AI",
-                text: locale === "fr" ? "Intégration de LLM, RAG et agents IA dans vos processus métier." : "Integration of LLM, RAG and AI agents into your business processes."
+                text: locale === "fr" ? "Conception et intégration de LLM, RAG et agents IA dans vos processus métier." : "Design and integration of LLMs, RAG and AI agents into your business processes."
               },
               {
                 title: locale === "fr" ? "Formation technique" : "Technical Training",
@@ -84,7 +88,7 @@ export default async function GadDigitalPage({ params }: { params: Promise<{ loc
               },
               {
                 title: locale === "fr" ? "Solutions métier" : "Business Solutions",
-                text: locale === "fr" ? "Création de produits numériques répondant à des besoins concrets." : "Creation of digital products meeting concrete needs."
+                text: locale === "fr" ? "Produits numériques pour l’éducation, le paiement numérique, la restauration et l’intelligence opérationnelle." : "Digital products for education, digital payments, the restaurant industry and operational intelligence."
               }
             ].map((domain) => (
               <div key={domain.title} className="rounded-2xl border border-border/60 bg-card p-8 space-y-4 shadow-sm transition hover:border-accent/40">
